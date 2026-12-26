@@ -3,61 +3,98 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adel Movies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADEL MOVIES</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial}
-header{background:#151515;padding:25px;text-align:center;border-bottom:2px solid #d4af37}
-h1{color:#d4af37;font-size:30px}
-p{color:#aaa}
-.search{width:90%;padding:15px;margin:20px 5%;border-radius:12px;border:1px solid #d4af37;background:#171717;color:white}
-h2{color:#d4af37;margin:20px}
-.categories{display:flex;gap:10px;padding:10px;overflow:auto}
-.categories span{background:#222;padding:12px;border-radius:10px;white-space:nowrap}
-.card{background:#171717;margin:15px;padding:20px;border-radius:14px;border:1px solid #55451b}
-.card h3{color:#d4af37}
-button{background:#d4af37;border:0;padding:10px;border-radius:8px}
-footer{text-align:center;color:#777;padding:30px}
+body{margin:0;background:#080808;color:white;font-family:Arial}
+header{text-align:center;padding:25px 10px;background:#151515;border-bottom:2px solid #d4af37}
+h1{color:#d4af37;letter-spacing:2px}
+header p{color:#aaa}
+.search{width:90%;margin:20px 5%;padding:15px;border-radius:12px;background:#191919;border:1px solid #d4af37;color:white;font-size:16px}
+h2{color:#d4af37;margin:20px 15px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:10px}
+.categories button{background:#222;color:#d4af37;border:1px solid #d4af37;padding:12px 18px;border-radius:20px;white-space:nowrap}
+.categories button.active{background:#d4af37;color:black}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#181818;border:1px solid #443918;border-radius:12px;overflow:hidden}
+.poster{height:145px;background:linear-gradient(135deg,#29200b,#080808);display:flex;align-items:center;justify-content:center;font-size:40px}
+.info{padding:12px}
+.info h3{color:#d4af37;font-size:16px}
+.info p{color:#aaa;font-size:12px}
+.tag{color:#d4af37;font-size:12px}
+footer{text-align:center;padding:30px;color:#777}
 </style>
 </head>
 <body>
+
 <header>
-<h1>ADEL MOVIES</h1>
-<p>عالم الأفلام والمسلسلات</p>
+<h1>★ ADEL MOVIES ★</h1>
+<p>عالم الأفلام والمسلسلات بين يديك</p>
 </header>
 
-<input class="search" placeholder="ابحث عن فيلم أو مسلسل..." oninput="searchMovies(this.value)">
+<input class="search" id="search" placeholder="🔎 ابحث عن فيلم أو مسلسل...">
 
 <h2>التصنيفات</h2>
 <div class="categories">
-<span>أكشن</span>
-<span>كوميديا</span>
-<span>دراما</span>
-<span>رعب</span>
-<span>مغامرات</span>
+<button class="active" onclick="filter('الكل',this)">الكل</button>
+<button onclick="filter('أجنبي',this)">أجنبي</button>
+<button onclick="filter('تركي',this)">تركي</button>
+<button onclick="filter('عربي',this)">عربي</button>
+<button onclick="filter('مسلسلات',this)">مسلسلات</button>
 </div>
 
-<h2>أفلامنا</h2>
-<div id="movies">
-<div class="card">
-<h3>أفلام عادل</h3>
-<p>مرحبا بك في عالم الأفلام</p>
-</div>
-<div class="card">
-<h3>المسلسلات</h3>
-<p>قريبا المزيد من المسلسلات</p>
-</div>
+<h2>اكتشف المحتوى</h2>
+<div class="grid" id="movies">
+
+<div class="card" data-type="أجنبي">
+<div class="poster">🎬</div>
+<div class="info"><h3>أفلام عالمية</h3><p>اكتشف السينما العالمية</p><span class="tag">أجنبي</span></div>
 </div>
 
-<footer>© 2026 Adel Movies</footer>
+<div class="card" data-type="تركي">
+<div class="poster">🎥</div>
+<div class="info"><h3>السينما التركية</h3><p>أفلام وقصص تركية</p><span class="tag">تركي</span></div>
+</div>
+
+<div class="card" data-type="عربي">
+<div class="poster">⭐</div>
+<div class="info"><h3>أفلام عربية</h3><p>أعمال من العالم العربي</p><span class="tag">عربي</span></div>
+</div>
+
+<div class="card" data-type="مسلسلات">
+<div class="poster">📺</div>
+<div class="info"><h3>مسلسلات متنوعة</h3><p>اكتشف عالم المسلسلات</p><span class="tag">مسلسلات</span></div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 ADEL MOVIES</p>
+<p>جميع الحقوق محفوظة</p>
+</footer>
 
 <script>
-function searchMovies(value){
+let current='الكل';
+
+function filter(type,button){
+current=type;
+document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+search();
+}
+
+function search(){
+let value=document.getElementById('search').value.toLowerCase();
 document.querySelectorAll('.card').forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(value.toLowerCase())?'block':'none';
+let matchesType=current==='الكل'||card.dataset.type===current;
+let matchesText=card.innerText.toLowerCase().includes(value);
+card.style.display=matchesType&&matchesText?'block':'none';
 });
 }
+
+document.getElementById('search').addEventListener('input',search);
 </script>
+
 </body>
 </html>
