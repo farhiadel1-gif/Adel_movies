@@ -8,32 +8,38 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080808;color:white;font-family:Arial}
-header{text-align:center;padding:25px 10px;background:#151515;border-bottom:2px solid #d4af37}
-h1{color:#d4af37;letter-spacing:2px}
+header{text-align:center;padding:25px;background:#151515;border-bottom:2px solid #d4af37}
+h1{color:#d4af37;margin:0}
 header p{color:#aaa}
-.search{width:90%;margin:20px 5%;padding:15px;border-radius:12px;background:#191919;border:1px solid #d4af37;color:white;font-size:16px}
+.search{width:90%;margin:20px 5%;padding:14px;background:#191919;border:1px solid #d4af37;border-radius:12px;color:white}
 h2{color:#d4af37;margin:20px 15px}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:10px}
+.categories{display:flex;gap:9px;overflow:auto;padding:10px}
 .categories button{background:#222;color:#d4af37;border:1px solid #d4af37;padding:12px 18px;border-radius:20px;white-space:nowrap}
 .categories button.active{background:#d4af37;color:black}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
-.card{background:#181818;border:1px solid #443918;border-radius:12px;overflow:hidden}
-.poster{height:145px;background:linear-gradient(135deg,#29200b,#080808);display:flex;align-items:center;justify-content:center;font-size:40px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:12px}
+.card{background:#181818;border:1px solid #55451b;border-radius:12px;overflow:hidden}
+.poster{width:100%;height:220px;object-fit:cover;background:#222}
 .info{padding:12px}
 .info h3{color:#d4af37;font-size:16px}
 .info p{color:#aaa;font-size:12px}
+.info button,.details button{background:#d4af37;border:0;padding:10px;border-radius:8px;color:black;font-weight:bold}
 .tag{color:#d4af37;font-size:12px}
-footer{text-align:center;padding:30px;color:#777}
+#details{display:none;position:fixed;inset:0;background:#080808;overflow:auto;padding:25px;z-index:5}
+#details img{width:170px;display:block;margin:20px auto;border-radius:12px}
+#details h2{text-align:center}
+#details p{color:#ccc;line-height:1.8}
+.close{background:#d4af37;padding:12px;border:0;border-radius:8px}
+footer{text-align:center;padding:30px;color:#888}
 </style>
 </head>
 <body>
 
 <header>
 <h1>★ ADEL MOVIES ★</h1>
-<p>عالم الأفلام والمسلسلات بين يديك</p>
+<p>عالم الأفلام والمسلسلات</p>
 </header>
 
-<input class="search" id="search" placeholder="🔎 ابحث عن فيلم أو مسلسل...">
+<input class="search" id="search" placeholder="🔎 ابحث عن فيلم أو مسلسل">
 
 <h2>التصنيفات</h2>
 <div class="categories">
@@ -41,60 +47,113 @@ footer{text-align:center;padding:30px;color:#777}
 <button onclick="filter('أجنبي',this)">أجنبي</button>
 <button onclick="filter('تركي',this)">تركي</button>
 <button onclick="filter('عربي',this)">عربي</button>
-<button onclick="filter('مسلسلات',this)">مسلسلات</button>
 </div>
 
-<h2>اكتشف المحتوى</h2>
-<div class="grid" id="movies">
+<h2>أحدث الأفلام</h2>
+<div class="grid" id="movies"></div>
 
-<div class="card" data-type="أجنبي">
-<div class="poster">🎬</div>
-<div class="info"><h3>أفلام عالمية</h3><p>اكتشف السينما العالمية</p><span class="tag">أجنبي</span></div>
+<div id="details">
+<button class="close" onclick="closeDetails()">رجوع</button>
+<img id="detailImg" src="" alt="غلاف الفيلم">
+<h2 id="detailTitle"></h2>
+<p id="detailYear"></p>
+<p id="detailDescription"></p>
 </div>
 
-<div class="card" data-type="تركي">
-<div class="poster">🎥</div>
-<div class="info"><h3>السينما التركية</h3><p>أفلام وقصص تركية</p><span class="tag">تركي</span></div>
-</div>
-
-<div class="card" data-type="عربي">
-<div class="poster">⭐</div>
-<div class="info"><h3>أفلام عربية</h3><p>أعمال من العالم العربي</p><span class="tag">عربي</span></div>
-</div>
-
-<div class="card" data-type="مسلسلات">
-<div class="poster">📺</div>
-<div class="info"><h3>مسلسلات متنوعة</h3><p>اكتشف عالم المسلسلات</p><span class="tag">مسلسلات</span></div>
-</div>
-
-</div>
-
-<footer>
-<p>© 2026 ADEL MOVIES</p>
-<p>جميع الحقوق محفوظة</p>
-</footer>
+<footer>© 2026 ADEL MOVIES</footer>
 
 <script>
-let current='الكل';
-
-function filter(type,button){
-current=type;
-document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-search();
+const films=[
+{
+title:"Inception",
+year:"2010",
+type:"أجنبي",
+image:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+description:"فيلم خيال علمي وتشويق حول عالم الأحلام والأفكار."
+},
+{
+title:"Interstellar",
+year:"2014",
+type:"أجنبي",
+image:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+description:"رحلة خيال علمي لاستكشاف الفضاء ومستقبل البشرية."
+},
+{
+title:"Titanic",
+year:"1997",
+type:"أجنبي",
+image:"https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+description:"فيلم درامي مشهور تدور أحداثه على متن سفينة تايتانيك."
+},
+{
+title:"السينما التركية",
+year:"تركي",
+type:"تركي",
+image:"",
+description:"قريبا نضيف مجموعة من الأفلام والمسلسلات التركية."
+},
+{
+title:"السينما العربية",
+year:"عربي",
+type:"عربي",
+image:"",
+description:"قريبا نضيف مجموعة من الأفلام والمسلسلات العربية."
 }
+];
 
-function search(){
-let value=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
-let matchesType=current==='الكل'||card.dataset.type===current;
-let matchesText=card.innerText.toLowerCase().includes(value);
-card.style.display=matchesType&&matchesText?'block':'none';
+let selected="الكل";
+
+function showFilms(){
+const box=document.getElementById("movies");
+const query=document.getElementById("search").value.toLowerCase();
+box.innerHTML="";
+films.filter(f=>
+(selected==="الكل"||f.type===selected)&&
+(f.title.toLowerCase().includes(query)||f.type.toLowerCase().includes(query))
+).forEach((f)=>{
+const card=document.createElement("div");
+card.className="card";
+const img=document.createElement("img");
+img.className="poster";
+img.alt=f.title;
+img.src=f.image||"";
+if(!f.image){
+img.style.display="none";
+}
+const info=document.createElement("div");
+info.className="info";
+info.innerHTML="<h3></h3><p></p><span class='tag'></span><br><br><button>التفاصيل</button>";
+info.querySelector("h3").textContent=f.title;
+info.querySelector("p").textContent=f.year;
+info.querySelector(".tag").textContent=f.type;
+info.querySelector("button").onclick=()=>openDetails(f);
+card.append(img,info);
+box.appendChild(card);
 });
 }
 
-document.getElementById('search').addEventListener('input',search);
-</script>
+function filter(type,button){
+selected=type;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+showFilms();
+}
 
+function openDetails(f){
+document.getElementById("detailImg").src=f.image||"";
+document.getElementById("detailImg").style.display=f.image?"block":"none";
+document.getElementById("detailTitle").textContent=f.title;
+document.getElementById("detailYear").textContent=f.year;
+document.getElementById("detailDescription").textContent=f.description;
+document.getElementById("details").style.display="block";
+}
+
+function closeDetails(){
+document.getElementById("details").style.display="none";
+}
+
+document.getElementById("search").addEventListener("input",showFilms);
+showFilms();
+</script>
 </body>
 </html>
