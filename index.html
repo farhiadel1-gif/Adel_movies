@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adel Movies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+header{background:#151515;padding:25px;text-align:center;border-bottom:2px solid #d4af37}
+h1{color:#d4af37;font-size:30px}
+p{color:#aaa}
+.search{width:90%;padding:15px;margin:20px 5%;border-radius:12px;border:1px solid #d4af37;background:#171717;color:white}
+h2{color:#d4af37;margin:20px}
+.categories{display:flex;gap:10px;padding:10px;overflow:auto}
+.categories span{background:#222;padding:12px;border-radius:10px;white-space:nowrap}
+.card{background:#171717;margin:15px;padding:20px;border-radius:14px;border:1px solid #55451b}
+.card h3{color:#d4af37}
+button{background:#d4af37;border:0;padding:10px;border-radius:8px}
+footer{text-align:center;color:#777;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>ADEL MOVIES</h1>
+<p>عالم الأفلام والمسلسلات</p>
+</header>
+
+<input class="search" placeholder="ابحث عن فيلم أو مسلسل..." oninput="searchMovies(this.value)">
+
+<h2>التصنيفات</h2>
+<div class="categories">
+<span>أكشن</span>
+<span>كوميديا</span>
+<span>دراما</span>
+<span>رعب</span>
+<span>مغامرات</span>
+</div>
+
+<h2>أفلامنا</h2>
+<div id="movies">
+<div class="card">
+<h3>أفلام عادل</h3>
+<p>مرحبا بك في عالم الأفلام</p>
+</div>
+<div class="card">
+<h3>المسلسلات</h3>
+<p>قريبا المزيد من المسلسلات</p>
+</div>
+</div>
+
+<footer>© 2026 Adel Movies</footer>
+
+<script>
+function searchMovies(value){
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value.toLowerCase())?'block':'none';
+});
+}
+</script>
+</body>
+</html>
